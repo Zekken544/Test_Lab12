@@ -44,3 +44,25 @@ stateDiagram-v2
 ```
 
 Загварт 13 шилжилт, эхлэлийн 2 сум бий. `refill(n)`-д `n <= 0` бол `false` буцааж, үлдэгдэл болон төлөвийг хэвээр үлдээнэ.
+
+## B — Шилжилтийн тест
+
+| № | Эх төлөв | Үйлдэл | Нөхцөл | Очих төлөв | Тестийн метод |
+|---:|---|---|---|---|---|
+| 1 | Эхлэл | Үүсгэх | `n > 0` | IDLE | `startsIdleWithStock` |
+| 2 | Эхлэл | Үүсгэх | `n == 0` | SOLD_OUT | `startsSoldOutWithoutStock` |
+| 3 | IDLE | `insertCoin` | — | READY | `idleInsertMovesToReady` |
+| 4 | IDLE | `ejectCoin` | — | IDLE | `idleEjectIsIgnored` |
+| 5 | IDLE | `turnCrank` | — | IDLE | `idleTurnIsIgnored` |
+| 6 | IDLE | `refill(n)` | `n > 0` | IDLE | `idleRefillKeepsIdle` |
+| 7 | READY | `insertCoin` | — | READY | `readyInsertIsRejected` |
+| 8 | READY | `ejectCoin` | — | IDLE | `readyEjectMovesToIdle` |
+| 9 | READY | `turnCrank` | `gumballs > 1` | IDLE | `readyTurnWithStockLeftMovesToIdle` |
+| 10 | READY | `turnCrank` | `gumballs == 1` | SOLD_OUT | `readyTurnWithLastGumballMovesToSoldOut` |
+| 11 | READY | `refill(n)` | `n > 0` | READY | `readyRefillKeepsReady` |
+| 12 | SOLD_OUT | `insertCoin` | — | SOLD_OUT | `soldOutInsertIsRejected` |
+| 13 | SOLD_OUT | `ejectCoin` | — | SOLD_OUT | `soldOutEjectIsIgnored` |
+| 14 | SOLD_OUT | `turnCrank` | — | SOLD_OUT | `soldOutTurnIsIgnored` |
+| 15 | SOLD_OUT | `refill(n)` | `n > 0` | IDLE | `soldOutRefillMovesToIdle` |
+
+[Тестийн лог](results/mvn-test-B.txt)-д 15 тест бүгд тэнцсэн (`BUILD SUCCESS`, exit code `0`). Тестүүд 13 шилжилт, 2 эхлэлийн төлөвийн хүлээгдсэн үр дүнг шалгасан. Эдгээр шалгалтаар үйлдлийн олон алхамт дараалал бүрд инвариантууд биелэх эсэхийг тогтоох боломжгүй.
